@@ -5,9 +5,21 @@ export function Recipe({ title, ingredients, instructions, imgurl, author }) {
   return (
     <article>
       <h3>{title}</h3>
-      <div>{ingredients}</div>
-      <div>{instructions}</div>
-      <div>{imgurl}</div>
+      <div>Ingredients:</div>
+      <ul>
+        {ingredients.map((ingredient, index) => (
+          <li key={index}>{ingredient}</li>
+        ))}
+      </ul>
+      <div>Instructions:</div>
+      <ul>
+        {instructions.map((instruction, index) => (
+          <li key={index}>{instruction}</li>
+        ))}
+      </ul>
+      <div>
+        <img src={imgurl} />
+      </div>
       {author && (
         <em>
           <br />

@@ -55,7 +55,7 @@ describe('updating recipes', () => {
       ingredients: 'some content change',
     })
     const updatedRecipe = await Recipe.findById(createdSampleRecipes[0]._id)
-    expect(updatedRecipe.ingredients).toEqual('some content change')
+    expect(updatedRecipe.ingredients).toEqual(['some content change'])
   })
   test('should not update other properties', async () => {
     await updateRecipe(testUser._id, createdSampleRecipes[0]._id, {
@@ -138,8 +138,8 @@ describe('creating recipes', () => {
   test('with all parameters should succeed', async () => {
     const recipe = {
       title: 'Cookies',
-      ingredients: 'butter, milk',
-      instructions: 'combine butter and milk',
+      ingredients: ['butter, milk'],
+      instructions: ['combine butter and milk'],
       tags: ['mongoose', 'mongodb'],
     }
     const createdRecipe = await createRecipe(testUser._id, recipe)

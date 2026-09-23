@@ -3,8 +3,8 @@ const recipeSchema = new Schema(
   {
     title: { type: String, required: true },
     author: { type: Schema.Types.ObjectId, ref: 'user', required: true },
-    ingredients: String,
-    instructions: String,
+    ingredients: [String],
+    instructions: [String],
     imgurl: String,
     tags: [String],
   },

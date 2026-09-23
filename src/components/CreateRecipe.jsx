@@ -5,8 +5,8 @@ import { createRecipe } from '../api/recipes.js'
 
 export function CreateRecipe() {
   const [title, setTitle] = useState('')
-  const [ingredients, setIngredients] = useState('')
-  const [instructions, setInstructions] = useState('')
+  const [ingredients, setIngredients] = useState([])
+  const [instructions, setInstructions] = useState([])
   const [imgurl, setImageURL] = useState('')
   const [token] = useAuth()
 
@@ -37,19 +37,19 @@ export function CreateRecipe() {
         />
       </div>
       <br />
-      <label htmlFor='create-title'>Ingredients: </label>
+      <label htmlFor='create-ingredients'>Ingredients: </label>
       <textarea
         value={ingredients}
-        onChange={(e) => setIngredients(e.target.value)}
+        onChange={(e) => setIngredients(e.target.value.split(','))}
       />
       <br />
-      <label htmlFor='create-title'>Instructions: </label>
+      <label htmlFor='create-instructions'>Instructions: </label>
       <textarea
         value={instructions}
-        onChange={(e) => setInstructions(e.target.value)}
+        onChange={(e) => setInstructions(e.target.value.split(','))}
       />
       <br />
-      <label htmlFor='create-title'>Image URL: </label>
+      <label htmlFor='create-imgurl'>Image URL: </label>
       <textarea value={imgurl} onChange={(e) => setImageURL(e.target.value)} />
       <br />
       <br />
