@@ -19,6 +19,16 @@ export function CreateRecipe() {
   })
   const handleSubmit = (e) => {
     e.preventDefault()
+    const ingredientsArray = ingredients
+      .split(';')
+      .map((step) => step.trim())
+      .filter((step) => step !== '')
+    const instructionsArray = instructions
+      .split(';')
+      .map((step) => step.trim())
+      .filter((step) => step !== '')
+    setIngredients(ingredientsArray)
+    setInstructions(instructionsArray)
     createRecipeMutation.mutate()
   }
 
@@ -39,23 +49,23 @@ export function CreateRecipe() {
       </div>
       <br />
       <label htmlFor='create-ingredients'>
-        Ingredients (separate each ingredient with semicolon):{' '}
+        Ingredients (separate each ingredient with a semicolon):{' '}
       </label>
       <textarea
         style={{ display: 'block', width: '100%', height: '150px' }}
         value={ingredients}
-        onChange={(e) => setIngredients(e.target.value.split(';'))}
+        onChange={(e) => setIngredients(e.target.value)}
         rows={12}
       />
       <br />
       <br />
       <label htmlFor='create-instructions'>
-        Instructions (separate each step with semicolon):{' '}
+        Instructions (separate each step with a semicolon):{' '}
       </label>
       <textarea
         style={{ display: 'block', width: '100%', height: '150px' }}
         value={instructions}
-        onChange={(e) => setInstructions(e.target.value.split(';'))}
+        onChange={(e) => setInstructions(e.target.value)}
       />
       <br />
       <br />
