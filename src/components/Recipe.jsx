@@ -18,7 +18,11 @@ export function Recipe({ title, ingredients, instructions, imgurl, author }) {
         ))}
       </ul>
       <div>
-        <img src={imgurl} />
+        <img
+          src={imgurl}
+          alt={title}
+          style={{ width: '100%', height: '300px', objectFit: 'cover' }}
+        />
       </div>
       {author && (
         <em>

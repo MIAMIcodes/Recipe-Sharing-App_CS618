@@ -29,6 +29,7 @@ export function CreateRecipe() {
       <div>
         <label htmlFor='create-title'>Title: </label>
         <input
+          style={{ width: '100%' }}
           type='text'
           name='create-title'
           id='create-title'
@@ -37,20 +38,36 @@ export function CreateRecipe() {
         />
       </div>
       <br />
-      <label htmlFor='create-ingredients'>Ingredients: </label>
+      <label htmlFor='create-ingredients'>
+        Ingredients (separate each ingredient with semicolon):{' '}
+      </label>
       <textarea
+        style={{ display: 'block', width: '100%', height: '150px' }}
         value={ingredients}
-        onChange={(e) => setIngredients(e.target.value.split(','))}
+        onChange={(e) => setIngredients(e.target.value.split(';'))}
+        rows={12}
       />
       <br />
-      <label htmlFor='create-instructions'>Instructions: </label>
+      <br />
+      <label htmlFor='create-instructions'>
+        Instructions (separate each step with semicolon):{' '}
+      </label>
       <textarea
+        style={{ display: 'block', width: '100%', height: '150px' }}
         value={instructions}
-        onChange={(e) => setInstructions(e.target.value.split(','))}
+        onChange={(e) => setInstructions(e.target.value.split(';'))}
       />
+      <br />
       <br />
       <label htmlFor='create-imgurl'>Image URL: </label>
-      <textarea value={imgurl} onChange={(e) => setImageURL(e.target.value)} />
+      <input
+        style={{ width: '100%' }}
+        type='text'
+        name='imgurl'
+        id='imgurl'
+        value={imgurl}
+        onChange={(e) => setImageURL(e.target.value)}
+      />
       <br />
       <br />
       <input
@@ -60,6 +77,7 @@ export function CreateRecipe() {
       />
       {createRecipeMutation.isSuccess ? (
         <>
+          <br />
           <br />
           Recipe created successfully!
         </>

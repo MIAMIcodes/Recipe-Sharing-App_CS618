@@ -30,8 +30,9 @@ export function RecipeSite() {
       <br />
       <hr />
       Filter by:
+      <br />
       <RecipeFilter
-        field='author'
+        field='Author'
         value={author}
         onChange={(value) => setAuthor(value)}
       />
