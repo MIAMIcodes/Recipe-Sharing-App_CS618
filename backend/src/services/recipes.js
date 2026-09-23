@@ -3,13 +3,14 @@ import { User } from '../db/models/user.js'
 
 export async function createRecipe(
   userId,
-  { title, ingredients, instructions, tags },
+  { title, ingredients, instructions, imgurl, tags },
 ) {
   const recipe = new Recipe({
     title,
     author: userId,
     ingredients,
     instructions,
+    imgurl,
     tags,
   })
   return await recipe.save()
@@ -43,11 +44,11 @@ export async function getRecipeById(postId) {
 export async function updateRecipe(
   userId,
   postId,
-  { title, ingredients, instructions, tags },
+  { title, ingredients, instructions, imgurl, tags },
 ) {
   return await Recipe.findOneAndUpdate(
     { _id: postId, author: userId },
-    { $set: { title, ingredients, instructions, tags } },
+    { $set: { title, ingredients, instructions, imgurl, tags } },
     { new: true },
   )
 }

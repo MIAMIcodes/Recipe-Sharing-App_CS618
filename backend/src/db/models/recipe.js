@@ -5,6 +5,7 @@ const recipeSchema = new Schema(
     author: { type: Schema.Types.ObjectId, ref: 'user', required: true },
     ingredients: String,
     instructions: String,
+    imgurl: String,
     tags: [String],
   },
   { timestamps: true },
