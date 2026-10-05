@@ -2,7 +2,8 @@ import { RecipeSite } from './pages/RecipeSite.jsx'
 import { Signup } from './pages/Signup.jsx'
 import { Login } from './pages/Login.jsx'
 import { useLoaderData } from 'react-router-dom'
-import { getRecipes } from './api/recipes.js'
+import { getRecipes, getRecipeById } from './api/recipes.js'
+import { ViewRecipe } from './pages/ViewRecipe.jsx'
 import {
   QueryClient,
   dehydrate,
@@ -17,13 +18,13 @@ export const routes = [
       const author = ''
       const sortBy = 'createdAt'
       const sortOrder = 'descending'
-      const posts = await getRecipes({ author, sortBy, sortOrder })
+      const recipes = await getRecipes({ author, sortBy, sortOrder })
       await queryClient.prefetchQuery({
-        queryKey: ['posts', { author, sortBy, sortOrder }],
-        queryFn: () => posts,
+        queryKey: ['recipes', { author, sortBy, sortOrder }],
+        queryFn: () => recipes,
       })
-      const uniqueAuthors = posts
-        .map((post) => post.author)
+      const uniqueAuthors = recipes
+        .map((recipe) => recipe.author)
         .filter((value, index, array) => array.indexOf(value) === index)
       for (const userId of uniqueAuthors) {
         await queryClient.prefetchQuery({
@@ -49,5 +50,33 @@ export const routes = [
   {
     path: '/login',
     element: <Login />,
+  },
+  {
+    path: '/recipes/:recipeId/:slug?',
+    loader: async ({ params }) => {
+      const recipeId = params.recipeId
+      const queryClient = new QueryClient()
+      const recipe = await getRecipeById(recipeId)
+      await queryClient.prefetchQuery({
+        queryKey: ['recipe', recipeId],
+        queryFn: () => recipe,
+      })
+      if (recipe?.author) {
+        await queryClient.prefetchQuery({
+          queryKey: ['users', recipe.author],
+          queryFn: () => getUserInfo(recipe.author),
+        })
+      }
+      return { dehydratedState: dehydrate(queryClient), recipeId: recipeId }
+    },
+
+    Component() {
+      const { dehydratedState, recipeId } = useLoaderData()
+      return (
+        <HydrationBoundary state={dehydratedState}>
+          <ViewRecipe recipeId={recipeId} />
+        </HydrationBoundary>
+      )
+    },
   },
 ]

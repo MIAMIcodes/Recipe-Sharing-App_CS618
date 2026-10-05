@@ -5,8 +5,8 @@ import { RecipeSorting } from '../components/RecipeSorting.jsx'
 import { useQuery } from '@tanstack/react-query'
 import { Header } from '../components/Header.jsx'
 import { getRecipes } from '../api/recipes.js'
-
 import { useState } from 'react'
+import { Helmet } from 'react-helmet-async'
 
 export function RecipeSite() {
   const [author, setAuthor] = useState('')
@@ -22,6 +22,13 @@ export function RecipeSite() {
 
   return (
     <div style={{ padding: 8 }}>
+      <Helmet>
+        <title>Recipe Repository!</title>
+        <meta
+          name='description'
+          content='A repository of recipes created by users.'
+        />
+      </Helmet>
       <Header />
       <br />
       <hr />
