@@ -13,26 +13,24 @@ export function RecipeSite() {
   const [sortBy, setSortBy] = useState('createdAt')
   const [sortOrder, setSortOrder] = useState('descending')
 
-  const recipesQuery = useQuery({
-    queryKey: ['recipes', { author, sortBy, sortOrder }],
+  const postsQuery = useQuery({
+    queryKey: ['posts', { author, sortBy, sortOrder }],
     queryFn: () => getRecipes({ author, sortBy, sortOrder }),
   })
 
-  const recipes = recipesQuery.data ?? []
+  const recipes = postsQuery.data ?? []
 
   return (
     <div style={{ padding: 8 }}>
       <Header />
       <br />
       <hr />
-      <br />
       <CreateRecipe />
       <br />
       <hr />
       Filter by:
-      <br />
       <RecipeFilter
-        field='Author'
+        field='author'
         value={author}
         onChange={(value) => setAuthor(value)}
       />
