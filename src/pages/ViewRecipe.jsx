@@ -59,7 +59,7 @@ export function ViewRecipe({ recipeId }) {
       <br />
       <hr />
       {recipe ? (
-        <Recipe {...recipe} fullRecipe />
+        <Recipe {...recipe} fullRecipe id={recipeId} author={userInfo} />
       ) : (
         `Recipe with id${recipeId} not found.`
       )}

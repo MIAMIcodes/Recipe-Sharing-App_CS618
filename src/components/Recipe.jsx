@@ -9,7 +9,7 @@ export function Recipe({
   instructions,
   imgurl,
   author,
-  _id,
+  id,
   fullRecipe = false,
 }) {
   return (
@@ -17,7 +17,7 @@ export function Recipe({
       {fullRecipe ? (
         <h3>{title}</h3>
       ) : (
-        <Link to={`/recipes/${_id}/${slug(title)}`}>
+        <Link to={`/recipes/${id}/${slug(title)}`}>
           <h3>{title}</h3>
         </Link>
       )}
@@ -44,7 +44,7 @@ export function Recipe({
       {author && (
         <em>
           <br />
-          Written by <User id={author} />
+          Written by <User {...author} />
         </em>
       )}
     </article>
@@ -56,7 +56,7 @@ Recipe.propTypes = {
   ingredients: PropTypes.string,
   instructions: PropTypes.string,
   imgurl: PropTypes.string,
-  author: PropTypes.string,
-  _id: PropTypes.string.isRequired,
+  author: PropTypes.shape(User.propTypes),
+  id: PropTypes.string.isRequired,
   fullRecipe: PropTypes.bool,
 }
