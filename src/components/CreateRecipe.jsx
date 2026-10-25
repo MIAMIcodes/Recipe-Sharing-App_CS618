@@ -1,7 +1,13 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useMutation as useGraphQLMutation } from '@apollo/client/react/index.js'
+import {
+  CREATE_RECIPE,
+  GET_RECIPES,
+  GET_RECIPES_BY_AUTHOR,
+} from '../api/graphql/recipes.js'
 import { useState } from 'react'
 import { useAuth } from '../contexts/AuthContext.jsx'
-import { createRecipe } from '../api/recipes.js'
+import { Link } from 'react-router-dom'
+import slug from 'slug'
 
 export function CreateRecipe() {
   const [title, setTitle] = useState('')
@@ -10,12 +16,10 @@ export function CreateRecipe() {
   const [imgurl, setImageURL] = useState('')
   const [token] = useAuth()
 
-  const queryClient = useQueryClient()
-
-  const createRecipeMutation = useMutation({
-    mutationFn: () =>
-      createRecipe(token, { title, ingredients, instructions, imgurl }),
-    onSuccess: () => queryClient.invalidateQueries(['recipes']),
+  const [createRecipe, { loading, data }] = useGraphQLMutation(CREATE_RECIPE, {
+    variables: { title, ingredients, instructions, imgurl },
+    context: { headers: { Authorization: `Bearer ${token}` } },
+    refetchQueries: [GET_RECIPES, GET_RECIPES_BY_AUTHOR],
   })
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -29,7 +33,7 @@ export function CreateRecipe() {
       .filter((step) => step !== '')
     setIngredients(ingredientsArray)
     setInstructions(instructionsArray)
-    createRecipeMutation.mutate()
+    createRecipe()
   }
 
   if (!token) return <div>Please log in to create new posts.</div>
@@ -82,14 +86,22 @@ export function CreateRecipe() {
       <br />
       <input
         type='submit'
-        value={createRecipeMutation.isPending ? 'Creating...' : 'Create'}
-        disabled={!title || createRecipeMutation.isPending}
+        value={loading ? 'Creating...' : 'Create'}
+        disabled={!title || loading}
       />
-      {createRecipeMutation.isSuccess ? (
+      {data?.createRecipe ? (
         <>
           <br />
           <br />
-          Recipe created successfully!
+          Recipe{' '}
+          <Link
+            to={`/recipes/${data.createRecipe.id}/${slug(
+              data.createRecipe.title,
+            )}`}
+          >
+            {data.createRecipe.title}
+          </Link>{' '}
+          created successfully!
         </>
       ) : null}
     </form>
