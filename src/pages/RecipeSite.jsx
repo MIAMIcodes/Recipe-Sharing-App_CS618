@@ -3,7 +3,7 @@ import { CreateRecipe } from '../components/CreateRecipe.jsx'
 import { RecipeFilter } from '../components/RecipeFilter.jsx'
 import { RecipeSorting } from '../components/RecipeSorting.jsx'
 import { Header } from '../components/Header.jsx'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { useQuery as useGraphQLQuery } from '@apollo/client/react/index.js'
 import { GET_RECIPES, GET_RECIPES_BY_AUTHOR } from '../api/graphql/recipes.js'
@@ -19,6 +19,11 @@ export function RecipeSite() {
       variables: { author, options: { sortBy, sortOrder } },
     },
   )
+
+  useEffect(() => {
+    recipesQuery.refetch()
+  }, [author, sortBy, sortOrder, recipesQuery])
+
   const recipes =
     recipesQuery.data?.recipesByAuthor ?? recipesQuery.data?.recipes ?? []
 
@@ -34,6 +39,7 @@ export function RecipeSite() {
       <Header />
       <br />
       <hr />
+      <br />
       <CreateRecipe />
       <br />
       <hr />
@@ -45,7 +51,7 @@ export function RecipeSite() {
       />
       <br />
       <RecipeSorting
-        fields={['createdAt', 'updatedAt']}
+        fields={['createdAt', 'updatedAt', 'likes']}
         value={sortBy}
         onChange={(value) => setSortBy(value)}
         orderValue={sortOrder}

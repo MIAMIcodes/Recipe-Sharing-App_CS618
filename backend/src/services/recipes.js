@@ -37,22 +37,37 @@ export async function listRecipesByTag(tags, options) {
   return await listRecipes({ tags }, options)
 }
 
-export async function getRecipeById(postId) {
-  return await Recipe.findById(postId)
+export async function getRecipeById(recipeId) {
+  return await Recipe.findById(recipeId)
 }
 
 export async function updateRecipe(
   userId,
-  postId,
+  recipeId,
   { title, ingredients, instructions, imgurl, tags },
 ) {
   return await Recipe.findOneAndUpdate(
-    { _id: postId, author: userId },
+    { _id: recipeId, author: userId },
     { $set: { title, ingredients, instructions, imgurl, tags } },
     { new: true },
   )
 }
 
-export async function deleteRecipe(userId, postId) {
-  return await Recipe.deleteOne({ _id: postId, author: userId })
+export async function deleteRecipe(userId, recipeId) {
+  return await Recipe.deleteOne({ _id: recipeId, author: userId })
+}
+
+export async function likeRecipe(recipeId, userId) {
+  const like = await Recipe.updateOne(
+    { _id: recipeId, likedByUser: { $ne: userId } },
+    { $addToSet: { likedByUser: userId }, $inc: { likes: 1 } },
+  )
+  if (like.modifiedCount === 0) {
+    await Recipe.updateOne(
+      { _id: recipeId },
+      { $pull: { likedByUser: userId }, $inc: { likes: -1 } },
+    )
+    return { liked: false, recipe: await Recipe.findById(recipeId) }
+  }
+  return { liked: true, recipe: await Recipe.findById(recipeId) }
 }

@@ -1,11 +1,12 @@
 import { GraphQLError } from 'graphql'
 import { createUser, loginUser } from '../services/users.js'
-import { createRecipe } from '../services/recipes.js'
+import { createRecipe, likeRecipe } from '../services/recipes.js'
 export const mutationSchema = `#graphql
     type Mutation {
         signupUser(username: String!, password: String!): User
         loginUser(username: String!, password: String!): String
         createRecipe(title: String!, ingredients: [String], instructions: [String], imgurl: String, tags:[String]): Recipe
+        likeRecipe(id: ID!): Recipe
     }
     `
 export const mutationResolver = {
@@ -38,6 +39,17 @@ export const mutationResolver = {
         imgurl,
         tags,
       })
+    },
+    likeRecipe: async (parent, { id }, { auth }) => {
+      if (!auth) {
+        throw new GraphQLError('Login to like a recipe!', {
+          extensions: {
+            code: 'UNAUTHORIZED',
+          },
+        })
+      }
+      const { recipe } = await likeRecipe(id, auth.sub)
+      return recipe
     },
   },
 }

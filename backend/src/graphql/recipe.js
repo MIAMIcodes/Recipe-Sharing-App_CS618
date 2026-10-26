@@ -8,6 +8,8 @@ export const recipeSchema = `#graphql
     ingredients: [String!]
     instructions: [String!]
     imgurl: String
+    likes: Int
+    likedByUser: [ID!]
     tags: [String!]
     createdAt: Float
     updatedAt: Float
@@ -16,6 +18,9 @@ export const recipeSchema = `#graphql
 
 export const recipeResolver = {
   Recipe: {
+    id: (recipe) => recipe._id || recipe.id,
+    likes: (recipe) => recipe.likes || 0,
+    likedByUser: (recipe) => recipe.likedByUser || [],
     author: async (recipe) => {
       return await getUserInfoById(recipe.author)
     },

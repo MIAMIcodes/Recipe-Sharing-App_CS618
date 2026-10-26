@@ -6,6 +6,8 @@ const recipeSchema = new Schema(
     ingredients: [String],
     instructions: [String],
     imgurl: String,
+    likes: { type: Number, default: 0 },
+    likedByUser: [{ type: Schema.Types.ObjectId, ref: 'user' }],
     tags: [String],
   },
   { timestamps: true },

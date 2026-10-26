@@ -7,6 +7,8 @@ export const RECIPE_FIELDS = gql`
     ingredients
     instructions
     imgurl
+    likes
+    likedByUser
     tags
     updatedAt
     createdAt
@@ -50,6 +52,16 @@ export const CREATE_RECIPE = gql`
     ) {
       id
       title
+    }
+  }
+`
+
+export const LIKE_RECIPE = gql`
+  mutation likeRecipe($id: ID!) {
+    likeRecipe(id: $id) {
+      id
+      likes
+      likedByUser
     }
   }
 `
