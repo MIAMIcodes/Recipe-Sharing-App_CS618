@@ -64,13 +64,16 @@ export function Recipe({
           Written by <User {...author} />
         </em>
       )}
+      <br />
+      <br />
+      <div>{likes} likes!</div>
+      <br />
       <div>
         {onLike && (
           <button onClick={handleLike} disabled={isLiking}>
-            Like
+            Like/unlike this recipe.
           </button>
         )}
-        <div>{likes} likes!</div>
       </div>
     </article>
   )

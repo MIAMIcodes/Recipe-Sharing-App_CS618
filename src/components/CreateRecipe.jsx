@@ -11,13 +11,12 @@ import slug from 'slug'
 
 export function CreateRecipe() {
   const [title, setTitle] = useState('')
-  const [ingredients, setIngredients] = useState([])
-  const [instructions, setInstructions] = useState([])
+  const [ingredients, setIngredients] = useState('')
+  const [instructions, setInstructions] = useState('')
   const [imgurl, setImageURL] = useState('')
   const [token] = useAuth()
 
   const [createRecipe, { loading, data }] = useGraphQLMutation(CREATE_RECIPE, {
-    variables: { title, ingredients, instructions, imgurl },
     context: { headers: { Authorization: `Bearer ${token}` } },
     refetchQueries: [GET_RECIPES, GET_RECIPES_BY_AUTHOR],
   })
@@ -33,7 +32,14 @@ export function CreateRecipe() {
       .filter((step) => step !== '')
     setIngredients(ingredientsArray)
     setInstructions(instructionsArray)
-    createRecipe()
+    createRecipe({
+      variables: {
+        title,
+        ingredients: ingredientsArray,
+        instructions: instructionsArray,
+        imgurl,
+      },
+    })
   }
 
   if (!token) return <div>Please log in to create new recipes.</div>
