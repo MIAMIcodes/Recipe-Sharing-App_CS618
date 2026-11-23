@@ -4,7 +4,6 @@ import { User } from './User.jsx'
 import { useAuth } from '../contexts/AuthContext'
 import { useQuery } from '@tanstack/react-query'
 import { getUserInfo } from '../api/users.js'
-
 export function Header() {
   const [token, setToken] = useAuth()
   const { sub } = token ? jwtDecode(token) : {}

@@ -3,10 +3,13 @@ import { CreateRecipe } from '../components/CreateRecipe.jsx'
 import { RecipeFilter } from '../components/RecipeFilter.jsx'
 import { RecipeSorting } from '../components/RecipeSorting.jsx'
 import { Header } from '../components/Header.jsx'
+import { Status } from '../components/Status.jsx'
+import { MessageRoom } from '../components/MessageRoom.jsx'
 import { useState, useEffect } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { useQuery as useGraphQLQuery } from '@apollo/client/react/index.js'
 import { GET_RECIPES, GET_RECIPES_BY_AUTHOR } from '../api/graphql/recipes.js'
+import { useSocket } from '../contexts/SocketIOContext.jsx'
 
 export function RecipeSite() {
   const [author, setAuthor] = useState('')
@@ -26,6 +29,7 @@ export function RecipeSite() {
 
   const recipes =
     recipesQuery.data?.recipesByAuthor ?? recipesQuery.data?.recipes ?? []
+  const { status } = useSocket()
 
   return (
     <div style={{ padding: 8 }}>
@@ -40,6 +44,10 @@ export function RecipeSite() {
       <br />
       <hr />
       <br />
+      <Status />
+      <br />
+      <hr />
+      {status === 'connected' && <MessageRoom />}
       <CreateRecipe />
       <br />
       <hr />
