@@ -1,13 +1,10 @@
 import { useMutation as useGraphQLMutation } from '@apollo/client/react/index.js'
-import {
-  CREATE_RECIPE,
-  GET_RECIPES,
-  GET_RECIPES_BY_AUTHOR,
-} from '../api/graphql/recipes.js'
+import { CREATE_RECIPE } from '../api/graphql/recipes.js'
 import { useState } from 'react'
 import { useAuth } from '../contexts/AuthContext.jsx'
 import { Link } from 'react-router-dom'
 import slug from 'slug'
+import { useChat } from '../hooks/useChat.js'
 
 export function CreateRecipe() {
   const [title, setTitle] = useState('')
@@ -15,12 +12,13 @@ export function CreateRecipe() {
   const [instructions, setInstructions] = useState('')
   const [imgurl, setImageURL] = useState('')
   const [token] = useAuth()
+  const { sendMessage } = useChat()
 
   const [createRecipe, { loading, data }] = useGraphQLMutation(CREATE_RECIPE, {
-    context: { headers: { Authorization: `Bearer ${token}` } },
-    refetchQueries: [GET_RECIPES, GET_RECIPES_BY_AUTHOR],
+    refetchQueries: 'active',
   })
-  const handleSubmit = (e) => {
+
+  const handleSubmit = async (e) => {
     e.preventDefault()
     const ingredientsArray = ingredients
       .split(';')
@@ -30,16 +28,27 @@ export function CreateRecipe() {
       .split(';')
       .map((step) => step.trim())
       .filter((step) => step !== '')
-    setIngredients(ingredientsArray)
-    setInstructions(instructionsArray)
-    createRecipe({
-      variables: {
-        title,
-        ingredients: ingredientsArray,
-        instructions: instructionsArray,
-        imgurl,
-      },
-    })
+
+    try {
+      const response = await createRecipe({
+        context: { headers: { Authorization: `Bearer ${token}` } },
+        variables: {
+          title,
+          ingredients: ingredientsArray,
+          instructions: instructionsArray,
+          imgurl,
+        },
+      })
+      const recipe = response?.data?.createRecipe
+      if (recipe) {
+        sendMessage({
+          message: `just posted a new recipe: "${recipe.title}"!`,
+          link: `/recipes/${recipe.id}/${slug(recipe.title)}`,
+        })
+      }
+    } catch (error) {
+      console.error('Error creating recipe:', error)
+    }
   }
 
   if (!token) return <div>Please log in to create new recipes.</div>
