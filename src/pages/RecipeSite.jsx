@@ -48,6 +48,7 @@ export function RecipeSite() {
       <br />
       <hr />
       {status === 'connected' && <MessageRoom />}
+      <br />
       <CreateRecipe />
       <br />
       <hr />
